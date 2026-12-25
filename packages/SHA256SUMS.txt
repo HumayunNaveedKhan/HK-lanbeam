@@ -1,5 +1,10 @@
 e185422fc9685510ec70fffb8c01aa4ad040fcfd4e4cc6da73c16ee5a6a4b583  android/HK-LanBeam-1.0.0-25-12-2026-Android.apk
+72b3b1644db60fd558360d8de6db3b5391af4085b2ab2cc2959d9b6c3ed32e36  android/HK-LanBeam-1.0.1-25-12-2026-Android.apk
 d887f4f40be8af193885d75206061beb3b231382a9beb9db67fc267155179064  iphone/HK-LanBeam-1.0.0-25-12-2026-iPhone-unsigned.ipa
+36929a877e02c432d2db0f4f5857f59e6f4ff6cb39e33027b2e2496a0ff10cf7  iphone/HK-LanBeam-1.0.1-25-12-2026-iPhone-unsigned.ipa
 1aa5d1347c68451ca5f9c9f4780854af063a3dd4ef47430ebee19102cbacd87d  macos/HK-LanBeam-1.0.0-25-12-2026-macOS.pkg
+f564a05a568da80cdf673ef579b77b01e59989b4a150215be49c59f2a4a8d6a8  macos/HK-LanBeam-1.0.1-25-12-2026-macOS.pkg
 8f1b48345826e2cea80f6a283a623a01e75125b46caf853ac83e7b054fa56dd5  windows/HK-LanBeam-1.0.0-25-12-2026-Windows-portable.zip
 5d5145722ee064ac1c58b70e81d2194253d09bc746a8acb8913a0ba91a376f98  windows/HK-LanBeam-1.0.0-25-12-2026-Windows-setup.exe
+76a883a69ff2284d731c8a84f7199c23f50961e985b245f9ce3877ac5efebc76  windows/HK-LanBeam-1.0.1-25-12-2026-Windows-portable.zip
+c8b6a743d72dfa7b8cffa0bbba1a537b13eb2531a1ebe8ed7b5881ab7d5bf3e9  windows/HK-LanBeam-1.0.1-25-12-2026-Windows-setup.exe

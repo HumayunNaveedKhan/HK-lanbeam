@@ -10,11 +10,11 @@ installation.
 
 | Device | Package | Status |
 | --- | --- | --- |
-| Android 10 or newer | [HK-LanBeam-1.0.0-25-12-2026-Android.apk](https://github.com/HumayunNaveedKhan/HK-lanbeam/raw/main/packages/android/HK-LanBeam-1.0.0-25-12-2026-Android.apk) | Confirmed on real devices, to Android and to Mac (test build of the same day) |
-| Mac, Intel or Apple silicon, macOS 12 or newer | [HK-LanBeam-1.0.0-25-12-2026-macOS.pkg](https://github.com/HumayunNaveedKhan/HK-lanbeam/raw/main/packages/macos/HK-LanBeam-1.0.0-25-12-2026-macOS.pkg) | Confirmed with Android on a MacBook Pro 2020 (test build of the same day) |
-| Windows 10 or 11, 64-bit | [HK-LanBeam-1.0.0-25-12-2026-Windows-setup.exe](https://github.com/HumayunNaveedKhan/HK-lanbeam/raw/main/packages/windows/HK-LanBeam-1.0.0-25-12-2026-Windows-setup.exe) | Automated tests pass on Windows; not yet tried with other devices |
-| Windows, without installing | [HK-LanBeam-1.0.0-25-12-2026-Windows-portable.zip](https://github.com/HumayunNaveedKhan/HK-lanbeam/raw/main/packages/windows/HK-LanBeam-1.0.0-25-12-2026-Windows-portable.zip) | As above |
-| iPhone, iOS 15 or newer | [HK-LanBeam-1.0.0-25-12-2026-iPhone-unsigned.ipa](https://github.com/HumayunNaveedKhan/HK-lanbeam/raw/main/packages/iphone/HK-LanBeam-1.0.0-25-12-2026-iPhone-unsigned.ipa) | Compiles; not yet run on an iPhone. Must be signed, see below |
+| Android 10 or newer | [HK-LanBeam-1.0.1-25-12-2026-Android.apk](https://github.com/HumayunNaveedKhan/HK-lanbeam/raw/main/packages/android/HK-LanBeam-1.0.1-25-12-2026-Android.apk) | Confirmed on real devices, to Android and to Mac (test build of the same day) |
+| Mac, Intel or Apple silicon, macOS 12 or newer | [HK-LanBeam-1.0.1-25-12-2026-macOS.pkg](https://github.com/HumayunNaveedKhan/HK-lanbeam/raw/main/packages/macos/HK-LanBeam-1.0.1-25-12-2026-macOS.pkg) | Confirmed with Android on a MacBook Pro 2020 (test build of the same day) |
+| Windows 10 or 11, 64-bit | [HK-LanBeam-1.0.1-25-12-2026-Windows-setup.exe](https://github.com/HumayunNaveedKhan/HK-lanbeam/raw/main/packages/windows/HK-LanBeam-1.0.1-25-12-2026-Windows-setup.exe) | Automated tests pass on Windows; not yet tried with other devices |
+| Windows, without installing | [HK-LanBeam-1.0.1-25-12-2026-Windows-portable.zip](https://github.com/HumayunNaveedKhan/HK-lanbeam/raw/main/packages/windows/HK-LanBeam-1.0.1-25-12-2026-Windows-portable.zip) | As above |
+| iPhone, iOS 15 or newer | [HK-LanBeam-1.0.1-25-12-2026-iPhone-unsigned.ipa](https://github.com/HumayunNaveedKhan/HK-lanbeam/raw/main/packages/iphone/HK-LanBeam-1.0.1-25-12-2026-iPhone-unsigned.ipa) | Compiles; not yet run on an iPhone. Must be signed, see below |
 
 Checksums: [packages/SHA256SUMS.txt](packages/SHA256SUMS.txt).
 
@@ -148,7 +148,11 @@ key is not in this repository.
 
 ## Licence
 
-Copyright © 2026-27 HS Solutions. All rights reserved. Free to install and use;
-redistribution and modification need written permission. See [LICENSE](LICENSE).
+Open source under the [MIT License](LICENSE). Copyright © 2026-27 HS Solutions.
+
+You may use, change, share and sell it, provided the copyright and licence notice
+stays with it. It comes without warranty. The 1.0.0 packages still show older,
+stricter terms; the MIT License applies to them as well.
+
 Open-source components keep their own licences, listed in the app under
 About > View licenses.
