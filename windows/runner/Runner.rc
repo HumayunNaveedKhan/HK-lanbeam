@@ -93,7 +93,7 @@ BEGIN
             VALUE "FileDescription", "HK-LanBeam" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "lanbeam" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026-27 HS Solutions. All rights reserved." "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026-27 HS Solutions. MIT License." "\0"
             VALUE "OriginalFilename", "lanbeam.exe" "\0"
             VALUE "ProductName", "HK-LanBeam" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"

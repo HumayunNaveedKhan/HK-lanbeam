@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 env:
   FLUTTER: https://storage.googleapis.com/flutter_infra_release/releases/stable
-  BASE: HK-LanBeam-1.0.0-25-12-2026
+  BASE: HK-LanBeam-1.0.1-25-12-2026
 
 jobs:
   windows:

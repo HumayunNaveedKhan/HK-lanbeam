@@ -2,9 +2,9 @@
 [Setup]
 AppId={{6B0E2A53-7C1F-4B7C-9E53-2F0C7C4D9A11}
 AppName=HK-LanBeam
-AppVersion=1.0.0
+AppVersion=1.0.1
 AppPublisher=HS Solutions
-AppCopyright=Copyright (C) 2026-27 HS Solutions. All rights reserved.
+AppCopyright=Copyright (C) 2026-27 HS Solutions. MIT License.
 DefaultDirName={autopf}\HK-LanBeam
 DisableProgramGroupPage=yes
 LicenseFile=..\..\LICENSE

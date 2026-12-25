@@ -8,5 +8,5 @@
     <volume-check><allowed-os-versions><os-version min="12.0"/></allowed-os-versions></volume-check>
     <choices-outline><line choice="app"/></choices-outline>
     <choice id="app" title="HK-LanBeam"><pkg-ref id="pk.lanbeam.lanbeam"/></choice>
-    <pkg-ref id="pk.lanbeam.lanbeam" version="1.0.0">app.pkg</pkg-ref>
+    <pkg-ref id="pk.lanbeam.lanbeam" version="1.0.1">app.pkg</pkg-ref>
 </installer-gui-script>

@@ -422,9 +422,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             onPressed: () => showAboutDialog(
               context: context,
               applicationName: 'HK-LanBeam',
-              applicationVersion: '1.0.0',
+              applicationVersion: '1.0.1',
               applicationLegalese:
-                  'Copyright © 2026-27 HS Solutions. All rights reserved.',
+                  'Copyright © 2026-27 HS Solutions. MIT License.',
             ),
           ),
         ],

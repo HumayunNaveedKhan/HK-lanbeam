@@ -11,7 +11,7 @@ pkgbuild --analyze --root "$work/root" "$work/c.plist"
 # instead of installing into /Applications.
 /usr/libexec/PlistBuddy -c "Set :0:BundleIsRelocatable false" "$work/c.plist"
 pkgbuild --root "$work/root" --component-plist "$work/c.plist" \
-  --identifier pk.lanbeam.lanbeam --version 1.0.0 \
+  --identifier pk.lanbeam.lanbeam --version 1.0.1 \
   --install-location /Applications "$work/app.pkg"
 productbuild --distribution "$here/distribution.xml" --package-path "$work" \
   --resources "$work/res" "$2"

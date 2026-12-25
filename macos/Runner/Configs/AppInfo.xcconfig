@@ -11,4 +11,4 @@ PRODUCT_NAME = lanbeam
 PRODUCT_BUNDLE_IDENTIFIER = pk.lanbeam.lanbeam
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026-27 HS Solutions. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026-27 HS Solutions. MIT License.
