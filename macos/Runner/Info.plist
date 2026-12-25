@@ -29,8 +29,8 @@
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>LANBeam finds your other devices on this network and transfers files directly between them.</string>
+	<string>HK-LanBeam finds your other devices on this network and transfers files directly between them.</string>
 	<key>CFBundleDisplayName</key>
-	<string>LANBeam</string>
+	<string>HK-LanBeam</string>
 </dict>
 </plist>

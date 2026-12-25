@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
 import 'dart:math';
@@ -7,6 +8,7 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart' as c;
 import 'package:ffi/ffi.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lanbeam/core/discovery.dart';
 import 'package:lanbeam/core/node.dart';
 import 'package:lanbeam/core/storage.dart';
 import 'package:lanbeam/core/store.dart';
@@ -229,13 +231,59 @@ void main() {
     expect(t.state, TState.done, reason: t.error);
     final got = b.node.transfers.single.saved;
     for (final s in got) {
-      expect(File(s).parent.path, b.inbox.path);
-      expect(s.split('/').last.startsWith('.'), isFalse, reason: s);
+      expect(File(s).parent.absolute.uri, b.inbox.absolute.uri);
+      expect(File(s).uri.pathSegments.last.startsWith('.'), isFalse, reason: s);
     }
     expect(got.toSet().length, got.length);
     expect(got[5], endsWith('/x (1).txt'));
     expect(got.last, endsWith('.mp4'));
     expect(File('${b.inbox.path}/x.txt').readAsStringSync(), 'mine');
+  });
+
+  test('Windows device names and trailing dots are defused', () {
+    expect(safeName('NUL'), '_NUL');
+    expect(safeName('con.txt'), '_con.txt');
+    expect(safeName('COM1.tar.gz'), '_COM1.tar.gz');
+    expect(safeName('console.txt'), 'console.txt');
+    expect(safeName('a.txt. . '), 'a.txt');
+    expect(safeName('... '), '_');
+    expect(safeName(r'C:\Windows\x.dll:evil'), 'x.dll_evil');
+  });
+
+  test('discovery survives replies to ports that have closed', () async {
+    var port = 0;
+    final free = await RawDatagramSocket.bind('127.0.0.1', 0);
+    port = free.port;
+    free.close();
+    final d = Discovery(
+      id: 'a' * 64,
+      name: () => 'D',
+      tcpPort: () => 1,
+      onChange: () {},
+      udpPort: port,
+    );
+    await d.start();
+    addTearDown(d.stop);
+    List<int> probe(String id) => utf8.encode(
+      jsonEncode({'lb': 1, 'id': id, 'n': 'x', 'os': 'y', 'p': 5, 'r': false}),
+    );
+    final to = InternetAddress('127.0.0.1');
+    for (var i = 0; i < 20; i++) {
+      final s = await RawDatagramSocket.bind('127.0.0.1', 0);
+      s.send(probe('b' * 64), to, port);
+      s.close(); // the answer now bounces
+      await Future.delayed(const Duration(milliseconds: 20));
+    }
+    await Future.delayed(const Duration(milliseconds: 600));
+    final c = await RawDatagramSocket.bind('127.0.0.1', 0);
+    addTearDown(c.close);
+    final answer = Completer<void>();
+    c.listen((e) {
+      if (c.receive() != null && !answer.isCompleted) answer.complete();
+    });
+    c.send(probe('c' * 64), to, port);
+    await answer.future.timeout(const Duration(seconds: 3));
+    expect(d.seen.keys, contains('c' * 64));
   });
 
   test('declined offer writes nothing', () async {

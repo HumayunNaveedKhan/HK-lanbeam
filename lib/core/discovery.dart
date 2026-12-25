@@ -16,7 +16,8 @@ class SeenPeer {
 /// Private IPv4 addresses on real LAN interfaces (cellular and VPN excluded).
 Future<List<InternetAddress>> lanAddresses() async {
   final skip = RegExp(
-    r'^(rmnet|ccmni|pdp_ip|utun|tun|tap|ipsec|ppp|wg|awdl|llw|docker|veth|clat|v4-)',
+    r'^(rmnet|ccmni|pdp_ip|utun|tun|tap|ipsec|ppp|wg|awdl|llw|docker|veth|clat|v4-|vmware|virtualbox)',
+    caseSensitive: false,
   );
   final ifs = await NetworkInterface.list(type: InternetAddressType.IPv4);
   return [
@@ -63,17 +64,33 @@ class Discovery {
 
   Future<void> start() async {
     stop();
+    await _open();
+    _timers
+      ..add(Timer.periodic(const Duration(seconds: 3), (_) => _tick()))
+      ..add(Timer.periodic(const Duration(seconds: 15), (_) => sweep()));
+    unawaited(sweep());
+  }
+
+  Future<void> _open() async {
     try {
       _sock = await RawDatagramSocket.bind(InternetAddress.anyIPv4, udpPort);
     } on SocketException {
       // Port taken: we can still probe others, they just can't probe us first.
       _sock = await RawDatagramSocket.bind(InternetAddress.anyIPv4, 0);
     }
-    _sock!.listen(_onEvent, onError: (_) {});
-    _timers
-      ..add(Timer.periodic(const Duration(seconds: 3), (_) => _tick()))
-      ..add(Timer.periodic(const Duration(seconds: 15), (_) => sweep()));
-    unawaited(sweep());
+    final mine = _sock!;
+    // Windows reports a probe to a device without the app as a socket error,
+    // so reopen the socket if that ever ends it.
+    void lost() {
+      if (!identical(_sock, mine)) return;
+      _sock = null;
+      mine.close();
+      Timer(const Duration(milliseconds: 200), () {
+        if (_sock == null && _timers.isNotEmpty) unawaited(_open());
+      });
+    }
+
+    mine.listen(_onEvent, onError: (_) => lost(), onDone: lost);
   }
 
   void stop() {

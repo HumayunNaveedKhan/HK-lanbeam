@@ -343,7 +343,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             ? const CircularProgressIndicator()
             : Padding(
                 padding: const EdgeInsets.all(24),
-                child: Text('LANBeam could not start: $startError'),
+                child: Text('HK-LanBeam could not start: $startError'),
               ),
       );
     } else {
@@ -365,7 +365,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           ],
         ],
       );
-      if (Platform.isMacOS || Platform.isLinux) {
+      if (Platform.isMacOS || Platform.isLinux || Platform.isWindows) {
         body = DropTarget(
           onDragEntered: (_) => setState(() => _dropping = true),
           onDragExited: (_) => setState(() => _dropping = false),
@@ -390,7 +390,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     return Scaffold(
       appBar: AppBar(
         title: n == null
-            ? const Text('LANBeam')
+            ? const Text('HK-LanBeam')
             : InkWell(
                 onTap: _rename,
                 child: Column(
@@ -415,6 +415,17 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               n?.discovery.sweep();
               _readAddresses();
             },
+          ),
+          IconButton(
+            tooltip: 'About and licences',
+            icon: const Icon(Icons.info_outline),
+            onPressed: () => showAboutDialog(
+              context: context,
+              applicationName: 'HK-LanBeam',
+              applicationVersion: '1.0.0',
+              applicationLegalese:
+                  'Copyright © 2026-27 HS Solutions. All rights reserved.',
+            ),
           ),
         ],
       ),
@@ -446,6 +457,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     'android' => Icons.phone_android,
     'ios' => Icons.phone_iphone,
     'macos' => Icons.laptop_mac,
+    'windows' => Icons.laptop_windows,
     _ => Icons.computer,
   };
 
@@ -460,7 +472,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 24),
           child: Text(
-            'Looking for devices. Open LANBeam on the other device and join '
+            'Looking for devices. Open HK-LanBeam on the other device and join '
             'the same Wi-Fi.'
             '${Platform.isIOS ? ' If iPhone asked about the local network, choose Allow.' : ''}',
           ),
@@ -624,7 +636,13 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       onPressed: () =>
           Native.open(t.saved.first)
               .catchError((_) => _toast('No app can open this file')),
-      child: Text(Platform.isMacOS ? 'Show in Finder' : 'Open'),
+      child: Text(
+        Platform.isMacOS
+            ? 'Show in Finder'
+            : Platform.isWindows
+            ? 'Show in folder'
+            : 'Open',
+      ),
     );
   }
 
@@ -651,7 +669,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               else if (_awake && (Platform.isIOS || Platform.isAndroid))
                 const Padding(
                   padding: EdgeInsets.only(bottom: 8),
-                  child: Text('Keep LANBeam open until the transfer ends'),
+                  child: Text('Keep HK-LanBeam open until the transfer ends'),
                 ),
               Wrap(
                 spacing: 8,

@@ -87,6 +87,15 @@ String safeName(String raw) {
       )
       .trim();
   s = s.replaceFirst(RegExp(r'^\.+'), '_');
+  // Windows drops trailing dots and spaces, and treats CON, NUL and similar
+  // names as hardware devices whatever their extension.
+  s = s.replaceFirst(RegExp(r'[. ]+$'), '');
+  if (RegExp(
+    r'^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\.|$)',
+    caseSensitive: false,
+  ).hasMatch(s)) {
+    s = '_$s';
+  }
   // ext4 and APFS limit names to 255 bytes; leave room for " (n)" and ".part".
   if (utf8.encode(s).length > 200) {
     final dot = s.lastIndexOf('.');

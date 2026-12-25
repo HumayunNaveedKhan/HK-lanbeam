@@ -44,6 +44,8 @@ class Native {
       ? 'Download/LANBeam'
       : Platform.isIOS
       ? 'Files app > On My iPhone > LANBeam'
+      : Platform.isWindows
+      ? r'Downloads\LANBeam'
       : 'Downloads/LANBeam';
 
   /// Android: writes straight into Download/LANBeam through a descriptor, so
@@ -85,7 +87,11 @@ class Native {
   static Future<List<SourceFile>> fromPaths(List<String> paths) async => [
     for (final p in paths)
       if (await FileSystemEntity.isFile(p))
-        SourceFile(p.split('/').last, await File(p).length(), path: p),
+        SourceFile(
+          File(p).uri.pathSegments.last,
+          await File(p).length(),
+          path: p,
+        ),
   ];
 
   /// Frees picker resources once every send that used them has ended.
@@ -106,6 +112,11 @@ class Native {
       await _ch.invokeMethod('open', saved);
     } else if (Platform.isMacOS) {
       await Process.run('/usr/bin/open', ['-R', saved]);
+    } else if (Platform.isWindows) {
+      await Process.run('explorer.exe', [
+        '/select,',
+        saved.replaceAll('/', r'\'),
+      ]);
     }
   }
 }
