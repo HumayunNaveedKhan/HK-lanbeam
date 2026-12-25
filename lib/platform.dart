@@ -43,7 +43,7 @@ class Native {
   static String get inboxLabel => Platform.isAndroid
       ? 'Download/LANBeam'
       : Platform.isIOS
-      ? 'Files app > On My iPhone > LANBeam'
+      ? 'Files app > On My iPhone > HK-LanBeam'
       : Platform.isWindows
       ? r'Downloads\LANBeam'
       : 'Downloads/LANBeam';
