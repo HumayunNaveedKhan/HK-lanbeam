@@ -7,22 +7,30 @@ permissions:
 concurrency:
   group: apple-${{ github.ref }}
   cancel-in-progress: true
-env:
-  FLUTTER_ZIP: flutter_macos_arm64_3.50.4-stable.zip
-  FLUTTER_SHA: 1a2b7f8d79929ac65234d9e779f88be6f7ef94b1244abd694637c371ed72f8ed
 jobs:
   build:
     strategy:
       fail-fast: false
       matrix:
-        target: [macos, ios]
-    runs-on: macos-26
+        include:
+          - {name: macos-intel, target: macos, runner: macos-15-intel}
+          - {name: macos-arm, target: macos, runner: macos-26}
+          - {name: ios, target: ios, runner: macos-26}
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Install Flutter
         run: |
           cd "$RUNNER_TEMP"
+          if [ "$(uname -m)" = arm64 ]; then
+            FLUTTER_ZIP=flutter_macos_arm64_3.50.4-stable.zip
+            FLUTTER_SHA=1a2b7f8d79929ac65234d9e779f88be6f7ef94b1244abd694637c371ed72f8ed
+          else
+            FLUTTER_ZIP=flutter_macos_3.50.4-stable.zip
+            FLUTTER_SHA=e8bda45ddb055a6358e5d466f98390a713e52de3703980fd248e9660be03a539
+          fi
           curl -fsSL --retry 5 -O "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/$FLUTTER_ZIP"
           echo "$FLUTTER_SHA  $FLUTTER_ZIP" | shasum -a 256 -c
           unzip -q "$FLUTTER_ZIP"
@@ -62,6 +70,6 @@ jobs:
           (cd out && ditto -c -k --keepParent Payload LANBeam-unsigned.ipa && rm -r Payload)
       - uses: actions/upload-artifact@v4
         with:
-          name: lanbeam-${{ matrix.target }}
+          name: lanbeam-${{ matrix.name }}
           path: out/
           if-no-files-found: error
