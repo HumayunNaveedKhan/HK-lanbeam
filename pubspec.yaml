@@ -1,0 +1,30 @@
+name: lanbeam
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  basic_utils: ^5.8.2
+  crypto: ^3.0.8
+  desktop_drop: ">=0.6.0 <0.9.0"
+  ffi: ^2.2.0
+  file_picker: ^13.6.3
+  flutter:
+    sdk: flutter
+  gal: ^3.0.2
+  material_ui: ^1.1.0
+  path_provider: ^2.1.7
+  pointycastle: ^4.0.0
+  wakelock_plus: ^1.8.2
+  webcrypto: ^0.6.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

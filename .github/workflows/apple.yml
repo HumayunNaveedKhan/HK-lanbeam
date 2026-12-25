@@ -1,0 +1,67 @@
+name: Apple builds
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: apple-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  FLUTTER_ZIP: flutter_macos_arm64_3.50.4-stable.zip
+  FLUTTER_SHA: 1a2b7f8d79929ac65234d9e779f88be6f7ef94b1244abd694637c371ed72f8ed
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [macos, ios]
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Flutter
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 5 -O "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/$FLUTTER_ZIP"
+          echo "$FLUTTER_SHA  $FLUTTER_ZIP" | shasum -a 256 -c
+          unzip -q "$FLUTTER_ZIP"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: xcodebuild -version && flutter --version && flutter pub get
+      - name: Core tests on macOS
+        if: matrix.target == 'macos'
+        run: flutter test --timeout 120s
+      - name: Build Mac app
+        if: matrix.target == 'macos'
+        run: |
+          flutter build macos --release
+          APP=build/macos/Build/Products/Release/lanbeam.app
+          echo "--- architectures (x86_64 is required for Intel)"
+          find "$APP" -type f -perm +111 -exec sh -c 'lipo -archs "$1" 2>/dev/null | sed "s|$| $1|"' _ {} \;
+          lipo "$APP/Contents/MacOS/lanbeam" -verify_arch x86_64
+          codesign --verify --deep --strict "$APP"
+          codesign -d --entitlements - "$APP"
+          mkdir out && ditto "$APP" out/LANBeam.app
+          (cd out && ditto -c -k --keepParent LANBeam.app LANBeam-mac.zip && rm -r LANBeam.app)
+      - name: Start the Mac app and check it stays up
+        if: matrix.target == 'macos'
+        run: |
+          build/macos/Build/Products/Release/lanbeam.app/Contents/MacOS/lanbeam > app.log 2>&1 &
+          PID=$!
+          sleep 15
+          cat app.log
+          kill -0 $PID
+          lsof -nP -a -p $PID -i | tee ports.txt
+          grep -q 'TCP \*:47820 (LISTEN)' ports.txt
+          kill $PID
+      - name: Build iPhone app (unsigned)
+        if: matrix.target == 'ios'
+        run: |
+          flutter build ios --release --no-codesign
+          mkdir -p out/Payload && ditto build/ios/iphoneos/Runner.app out/Payload/Runner.app
+          (cd out && ditto -c -k --keepParent Payload LANBeam-unsigned.ipa && rm -r Payload)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lanbeam-${{ matrix.target }}
+          path: out/
+          if-no-files-found: error
